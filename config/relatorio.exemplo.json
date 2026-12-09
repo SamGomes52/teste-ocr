@@ -1,0 +1,15 @@
+{
+  "_instrucoes": "Copie para config/relatorio.json e preencha. Tudo aqui é opcional; os números vêm das execuções.",
+  "titulo": "Teste de carga: CIN Digital — upload de certidões com OCR",
+  "subtitulo": "Relatório técnico de teste de carga e capacidade em ambiente de homologação",
+  "autoria": "",
+  "equipe": "",
+  "ambiente": "homologação (HML)",
+  "alvo": "cin-digital-solicitacao-service, upload de certidão com OCR",
+  "relacionados": "Testes de API e OCR: CIN Digital — Plataforma de IA (27/11/2026); relatório de métricas do OpenShift",
+  "observacoes_sumario": [],
+  "metricas_openshift": [],
+  "achados_manuais": [
+  ],
+  "ressalvas_extras": []
+}

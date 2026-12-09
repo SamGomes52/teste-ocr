@@ -1,0 +1,590 @@
+{
+  "versao": 1,
+  "meta": {
+    "alvo": "ia",
+    "cenario": "pico",
+    "descricao": "Hora de pico: 40 uploads/min por 2 min, rajada de 80/min por 2 min",
+    "objetivo": "Verificar se a hora mais carregada e as rajadas dentro dela são atendidas dentro dos critérios",
+    "inicio": "2026-12-09T16:47:55.276Z",
+    "fim": "2026-12-09T16:55:55.314Z",
+    "duracao_s": 480.0411051,
+    "endpoint": "POST /v1/ai-platform/extraction/async + GET /v1/ai-platform/extraction/results/{id}",
+    "url_alvo": "http://127.0.0.1:8090/ia",
+    "usuarios": null,
+    "simulacao": true,
+    "thresholds_ok": false
+  },
+  "config": {
+    "cenario": "pico",
+    "alvo": "ia",
+    "jornada": false,
+    "cin": {
+      "base_url": "http://127.0.0.1:8090/backend",
+      "prefixo": "/portal",
+      "upload_path": "/solicitacoes/{id}/documentos-certidao",
+      "campo_arquivo": "arquivo",
+      "campo_tipo": "tipo_certidao",
+      "timeout": "180s"
+    },
+    "auth": {
+      "modo": "broker",
+      "sso_token_url": "http://127.0.0.1:8090/realms/teste/protocol/openid-connect/token",
+      "client_id": "cin-front-simulado"
+    },
+    "massa": {
+      "origem": "todas",
+      "proporcao_sinteticas": -1,
+      "filtro_categoria": "",
+      "max_mb": 0,
+      "anonimizar_nome": true
+    },
+    "carga": {
+      "total": 8000,
+      "horas": 4,
+      "horaInicio": 8,
+      "distribuicao": [
+        0.2,
+        0.3,
+        0.3,
+        0.2
+      ],
+      "fatorRajada": 2,
+      "rajadaDuracaoS": 120,
+      "sustentacaoS": 120,
+      "horaS": 3600,
+      "spikeRpm": 180,
+      "spikeDuracaoS": 300,
+      "estresseDegraus": [
+        60,
+        120,
+        240,
+        480
+      ],
+      "estresseDegrauS": 90,
+      "estresseAbortarAbaixo": 0.5,
+      "constanteRpm": 30,
+      "constanteS": 600,
+      "smokeIteracoes": 0,
+      "latenciaEstimadaS": 30,
+      "maxVus": 200,
+      "gracefulStop": "30s"
+    },
+    "slo": {
+      "p95Ms": 6000,
+      "p99Ms": 12000,
+      "erroMax": 0.01,
+      "semTextoMax": 0.05,
+      "checksMin": 0.95
+    },
+    "ia": {
+      "base_url": "http://127.0.0.1:8090/ia",
+      "modo": "async",
+      "auth_modo": "nenhum",
+      "poll_intervalo_s": 1
+    }
+  },
+  "massa": {
+    "total_arquivos": 104,
+    "bytes_total": 27191055,
+    "por_origem": {
+      "sintetica": 104
+    },
+    "por_categoria": {
+      "carimbo_marca_dagua": 8,
+      "digitalizado_bom": 8,
+      "digitalizado_medio": 8,
+      "digitalizado_ruim": 8,
+      "dobras": 8,
+      "fax": 8,
+      "foto_boa": 8,
+      "foto_pessima": 8,
+      "foto_ruim": 8,
+      "multidocumento_digitalizado": 8,
+      "multidocumento_nativo": 8,
+      "pdf_nativo": 8,
+      "rotacionado": 8
+    },
+    "por_formato": {
+      "pdf": 64,
+      "png": 8,
+      "jpg": 32
+    },
+    "por_tipo": {
+      "casamento": 52,
+      "nascimento": 52
+    }
+  },
+  "plano": {
+    "executor": "ramping-arrival-rate",
+    "total_planejado": 360,
+    "duracao_s": 480,
+    "pico_rpm": 80,
+    "fases": [
+      {
+        "nome": "subida",
+        "inicio_s": 0,
+        "fim_s": 60,
+        "planejado": 20,
+        "alvo_rpm": null,
+        "alvo_rpm_rampa": 40,
+        "duracao_s": 60
+      },
+      {
+        "nome": "hora_pico",
+        "inicio_s": 60,
+        "fim_s": 180,
+        "planejado": 80,
+        "alvo_rpm": 40,
+        "duracao_s": 120
+      },
+      {
+        "nome": "rajada",
+        "inicio_s": 180,
+        "fim_s": 300,
+        "planejado": 140,
+        "alvo_rpm": 80,
+        "alvo_rpm_rampa": 80,
+        "duracao_s": 120
+      },
+      {
+        "nome": "pos_rajada",
+        "inicio_s": 300,
+        "fim_s": 420,
+        "planejado": 100,
+        "alvo_rpm": 40,
+        "alvo_rpm_rampa": 40,
+        "duracao_s": 120
+      },
+      {
+        "nome": "descida",
+        "inicio_s": 420,
+        "fim_s": 480,
+        "planejado": 20,
+        "alvo_rpm": null,
+        "alvo_rpm_rampa": 0,
+        "duracao_s": 60
+      }
+    ],
+    "referencias": {
+      "total_janela": 8000,
+      "horas": 4,
+      "hora_inicio": 8,
+      "distribuicao": [
+        0.2,
+        0.3,
+        0.3,
+        0.2
+      ],
+      "por_hora_rpm": [
+        26.666666666666668,
+        40,
+        40,
+        26.666666666666668
+      ],
+      "media_rpm": 33.333333333333336,
+      "pico_hora_rpm": 40,
+      "rajada_rpm": 80,
+      "fator_rajada": 2
+    }
+  },
+  "resultado": {
+    "tentativas": 359,
+    "sucessos": 359,
+    "falhas": 0,
+    "taxa_sucesso": 1,
+    "vazao_ok_rpm": 44.875,
+    "planejado": 360,
+    "iteracoes_descartadas": 0,
+    "atingimento": 0.9972222222222222,
+    "tempo": {
+      "count": 359,
+      "min": 1002,
+      "med": 4008,
+      "avg": 3799.676880222841,
+      "p90": 6017.2,
+      "p95": 6070.999999999997,
+      "p99": 8014,
+      "max": 9019
+    },
+    "tempo_com_texto": {
+      "count": 359,
+      "min": 1002,
+      "med": 4008,
+      "avg": 3799.676880222841,
+      "p90": 6017.2,
+      "p95": 6070.999999999997,
+      "p99": 8014,
+      "max": 9019
+    },
+    "tempo_sem_texto": {
+      "count": 0,
+      "min": 0,
+      "med": 0,
+      "avg": 0,
+      "p90": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "sem_texto": {
+      "taxa": 0,
+      "qtd": 0,
+      "base": 359
+    },
+    "nao_aprovado": {
+      "taxa": 0,
+      "qtd": 0,
+      "base": 359
+    },
+    "sem_campos": {
+      "taxa": 1,
+      "qtd": 359,
+      "base": 359
+    },
+    "campos_medio": 0,
+    "tamanho_texto_medio": 1300,
+    "status": {
+      "200": 359
+    },
+    "status_5xx": 0,
+    "status_4xx": 0,
+    "erros_conexao": 0,
+    "respostas_html": 0,
+    "auth_falhas": 0,
+    "retry_401": 0,
+    "ia_timeout_polling": 0,
+    "ia_job_falhou": 0,
+    "dados_enviados_mb": 86.40205764770508,
+    "vus_max": 60,
+    "checks": {
+      "taxa": 1,
+      "passes": 1077,
+      "fails": 0
+    },
+    "por_fase": [
+      {
+        "nome": "subida",
+        "inicio_s": 0,
+        "fim_s": 60,
+        "duracao_s": 60,
+        "alvo_rpm": null,
+        "planejado": 20,
+        "media_planejada_rpm": 20,
+        "tentativas": 19,
+        "sucessos": 19,
+        "vazao_ok_rpm": 19,
+        "atingimento": 0.95,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "p95_ms": 6045.1,
+        "erros_conexao": 0
+      },
+      {
+        "nome": "hora_pico",
+        "inicio_s": 60,
+        "fim_s": 180,
+        "duracao_s": 120,
+        "alvo_rpm": 40,
+        "planejado": 80,
+        "media_planejada_rpm": 40,
+        "tentativas": 80,
+        "sucessos": 80,
+        "vazao_ok_rpm": 40,
+        "atingimento": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "p95_ms": 6012.1,
+        "erros_conexao": 0
+      },
+      {
+        "nome": "rajada",
+        "inicio_s": 180,
+        "fim_s": 300,
+        "duracao_s": 120,
+        "alvo_rpm": 80,
+        "planejado": 140,
+        "media_planejada_rpm": 70,
+        "tentativas": 140,
+        "sucessos": 140,
+        "vazao_ok_rpm": 70,
+        "atingimento": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "p95_ms": 7014.15,
+        "erros_conexao": 0
+      },
+      {
+        "nome": "pos_rajada",
+        "inicio_s": 300,
+        "fim_s": 420,
+        "duracao_s": 120,
+        "alvo_rpm": 40,
+        "planejado": 100,
+        "media_planejada_rpm": 50,
+        "tentativas": 100,
+        "sucessos": 100,
+        "vazao_ok_rpm": 50,
+        "atingimento": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "p95_ms": 6104.899999999997,
+        "erros_conexao": 0
+      },
+      {
+        "nome": "descida",
+        "inicio_s": 420,
+        "fim_s": 480,
+        "duracao_s": 60,
+        "alvo_rpm": null,
+        "planejado": 20,
+        "media_planejada_rpm": 20,
+        "tentativas": 20,
+        "sucessos": 20,
+        "vazao_ok_rpm": 20,
+        "atingimento": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "p95_ms": 6017.95,
+        "erros_conexao": 0
+      }
+    ],
+    "por_categoria": [
+      {
+        "categoria": "fax",
+        "tentativas": 29,
+        "sucessos": 29,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 3006,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "foto_ruim",
+        "tentativas": 34,
+        "sucessos": 34,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 7014.35,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "foto_boa",
+        "tentativas": 32,
+        "sucessos": 32,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 6041.45,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "foto_pessima",
+        "tentativas": 18,
+        "sucessos": 18,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 2195.9999999999986,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "digitalizado_ruim",
+        "tentativas": 35,
+        "sucessos": 35,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 6019.7,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "digitalizado_medio",
+        "tentativas": 20,
+        "sucessos": 20,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 7114.250000000002,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "multidocumento_digitalizado",
+        "tentativas": 28,
+        "sucessos": 28,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 6056.3,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "rotacionado",
+        "tentativas": 31,
+        "sucessos": 31,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 6032.5,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "multidocumento_nativo",
+        "tentativas": 22,
+        "sucessos": 22,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 2958.7999999999993,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "digitalizado_bom",
+        "tentativas": 31,
+        "sucessos": 31,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 7531.5,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "carimbo_marca_dagua",
+        "tentativas": 24,
+        "sucessos": 24,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 6038.25,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "dobras",
+        "tentativas": 24,
+        "sucessos": 24,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 6882.8499999999985,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "pdf_nativo",
+        "tentativas": 31,
+        "sucessos": 31,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 3007.5,
+        "p95_sem_texto_ms": null
+      }
+    ],
+    "por_origem": [
+      {
+        "origem": "sintetica",
+        "tentativas": 359,
+        "sucessos": 359,
+        "sem_texto": 0,
+        "p95_ms": 6070.999999999997
+      }
+    ]
+  },
+  "capacidade": {
+    "sustentada_rpm": 0,
+    "fase_sustentada": null,
+    "sustentada": null,
+    "ruptura": {
+      "fase": "hora_pico",
+      "alvo_rpm": 40,
+      "motivos": [
+        "p95 6,0 s"
+      ]
+    },
+    "com_leitura_rpm": 0,
+    "fase_com_leitura": null,
+    "ruptura_leitura": {
+      "fase": "hora_pico",
+      "alvo_rpm": 40,
+      "motivos": [
+        "p95 6,0 s"
+      ]
+    },
+    "limite_sem_texto": 0.1,
+    "fases_avaliadas": 2,
+    "criterio": "falhas <= 1,0%, p95 <= 6,0 s e >= 90% dos envios planejados concluídos com sucesso",
+    "criterio_leitura": "mesmo critério e sem texto até 10,0% (o da 1ª fase + 10 p.p., ou 5%, o que for maior)"
+  },
+  "thresholds": [
+    {
+      "metrica": "checks",
+      "expressao": "rate>=0.95",
+      "ok": true
+    },
+    {
+      "metrica": "ocr_tempo_total",
+      "expressao": "p(95)<=6000",
+      "ok": false
+    },
+    {
+      "metrica": "ocr_tempo_total",
+      "expressao": "p(99)<=12000",
+      "ok": true
+    },
+    {
+      "metrica": "ocr_sem_texto",
+      "expressao": "rate<=0.05",
+      "ok": true
+    },
+    {
+      "metrica": "dropped_iterations",
+      "expressao": "count<=3",
+      "ok": true
+    },
+    {
+      "metrica": "ocr_upload_ok",
+      "expressao": "rate>=0.99",
+      "ok": true
+    }
+  ],
+  "achados": [
+    {
+      "chave": "CAPACIDADE",
+      "gravidade": "Crítica",
+      "titulo": "Capacidade com leitura abaixo da demanda de pico",
+      "descricao": "Com leitura (resposta dentro dos critérios e sem aumento de \"sem texto\"): 0 uploads/min; ruptura na fase hora_pico (40/min): p95 6,0 s. Só de resposta (falhas, p95 e vazão, mesmo que sem texto): 0 uploads/min; ruptura na fase hora_pico (40/min): p95 6,0 s. Referência: hora de pico 40/min, rajada 80/min.",
+      "recomendacao": "Escalar o serviço e a extração (réplicas, fila, limites de CPU) até sustentar ao menos a rajada de pico com margem.",
+      "relacionados": [],
+      "cenario": "pico"
+    },
+    {
+      "chave": "LATENCIA",
+      "gravidade": "Média",
+      "titulo": "Tempo de resposta do upload acima do critério",
+      "descricao": "p95 de 6,1 s (mediana 4,0 s, p99 8,0 s, máximo 9,0 s); critério: p95 até 6,0 s. Categorias acima do critério: foto_ruim (7,0 s), foto_boa (6,0 s), digitalizado_ruim (6,0 s), digitalizado_medio (7,1 s).",
+      "recomendacao": "Avaliar fila e paralelismo da extração; o front-end corta o envio em 25 s (relatório anterior), então respostas acima disso não chegam ao cidadão.",
+      "relacionados": [],
+      "cenario": "pico"
+    }
+  ],
+  "positivos": [
+    "Leitura com texto em 100,0% dos 359 envios com resposta 2xx (critério: até 5% sem texto).",
+    "Nenhuma resposta 5xx em 359 envios.",
+    "Nenhum envio terminou sem resposta (sem timeout nem conexão encerrada).",
+    "Vazão planejada sustentada: 100% dos ~360 envios planejados concluídos com sucesso.",
+    "Nenhuma resposta em HTML do WAF/proxy durante a carga."
+  ]
+}

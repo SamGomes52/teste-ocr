@@ -1,0 +1,8 @@
+{
+  "_instrucoes": "Usuários fictícios do simulador local. Não use em homologação.",
+  "usuarios": [
+    { "alias": "sim01", "solicitacao_id": 101, "refresh_token": "simulado-01" },
+    { "alias": "sim02", "solicitacao_id": 102, "refresh_token": "simulado-02" },
+    { "alias": "sim03", "solicitacao_id": 103, "refresh_token": "simulado-03" }
+  ]
+}

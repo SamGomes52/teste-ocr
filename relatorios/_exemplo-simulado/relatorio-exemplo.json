@@ -1,0 +1,6 @@
+{
+  "titulo": "Teste de carga: CIN Digital — upload de certidões com OCR",
+  "subtitulo": "MODELO do relatório final, gerado no ensaio com simulador local. Os números são fictícios; o relatório real sai com o mesmo formato após os testes em homologação.",
+  "ambiente": "simulador local (127.0.0.1); nenhuma requisição foi feita à homologação",
+  "alvo": "simulação do cin-digital-solicitacao-service, upload de certidão com OCR"
+}

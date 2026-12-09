@@ -1,0 +1,446 @@
+{
+  "versao": 1,
+  "meta": {
+    "alvo": "ia",
+    "cenario": "smoke",
+    "descricao": "1 usuário virtual, envios sequenciais",
+    "objetivo": "Validar autenticação, contrato do upload e leitura do OCR antes da carga",
+    "inicio": "2026-12-09T16:47:07.268Z",
+    "fim": "2026-12-09T16:47:51.490Z",
+    "duracao_s": 44.1923652,
+    "endpoint": "POST /v1/ai-platform/extraction/async + GET /v1/ai-platform/extraction/results/{id}",
+    "url_alvo": "http://127.0.0.1:8090/ia",
+    "usuarios": null,
+    "simulacao": true,
+    "thresholds_ok": false
+  },
+  "config": {
+    "cenario": "smoke",
+    "alvo": "ia",
+    "jornada": false,
+    "cin": {
+      "base_url": "http://127.0.0.1:8090/backend",
+      "prefixo": "/portal",
+      "upload_path": "/solicitacoes/{id}/documentos-certidao",
+      "campo_arquivo": "arquivo",
+      "campo_tipo": "tipo_certidao",
+      "timeout": "180s"
+    },
+    "auth": {
+      "modo": "broker",
+      "sso_token_url": "http://127.0.0.1:8090/realms/teste/protocol/openid-connect/token",
+      "client_id": "cin-front-simulado"
+    },
+    "massa": {
+      "origem": "todas",
+      "proporcao_sinteticas": -1,
+      "filtro_categoria": "",
+      "max_mb": 0,
+      "anonimizar_nome": true
+    },
+    "carga": {
+      "total": 8000,
+      "horas": 4,
+      "horaInicio": 8,
+      "distribuicao": [
+        0.2,
+        0.3,
+        0.3,
+        0.2
+      ],
+      "fatorRajada": 2,
+      "rajadaDuracaoS": 120,
+      "sustentacaoS": 120,
+      "horaS": 3600,
+      "spikeRpm": 180,
+      "spikeDuracaoS": 300,
+      "estresseDegraus": [
+        60,
+        120,
+        240,
+        480
+      ],
+      "estresseDegrauS": 90,
+      "estresseAbortarAbaixo": 0.5,
+      "constanteRpm": 30,
+      "constanteS": 600,
+      "smokeIteracoes": 0,
+      "latenciaEstimadaS": 30,
+      "maxVus": 200,
+      "gracefulStop": "30s"
+    },
+    "slo": {
+      "p95Ms": 6000,
+      "p99Ms": 12000,
+      "erroMax": 0.01,
+      "semTextoMax": 0.05,
+      "checksMin": 0.95
+    },
+    "ia": {
+      "base_url": "http://127.0.0.1:8090/ia",
+      "modo": "async",
+      "auth_modo": "nenhum",
+      "poll_intervalo_s": 1
+    }
+  },
+  "massa": {
+    "total_arquivos": 104,
+    "bytes_total": 27191055,
+    "por_origem": {
+      "sintetica": 104
+    },
+    "por_categoria": {
+      "carimbo_marca_dagua": 8,
+      "digitalizado_bom": 8,
+      "digitalizado_medio": 8,
+      "digitalizado_ruim": 8,
+      "dobras": 8,
+      "fax": 8,
+      "foto_boa": 8,
+      "foto_pessima": 8,
+      "foto_ruim": 8,
+      "multidocumento_digitalizado": 8,
+      "multidocumento_nativo": 8,
+      "pdf_nativo": 8,
+      "rotacionado": 8
+    },
+    "por_formato": {
+      "pdf": 64,
+      "png": 8,
+      "jpg": 32
+    },
+    "por_tipo": {
+      "casamento": 52,
+      "nascimento": 52
+    }
+  },
+  "plano": {
+    "executor": "per-vu-iterations",
+    "total_planejado": 13,
+    "duracao_s": 0,
+    "pico_rpm": 0,
+    "fases": [
+      {
+        "nome": "smoke",
+        "inicio_s": 0,
+        "fim_s": 0,
+        "planejado": 13,
+        "alvo_rpm": null
+      }
+    ],
+    "referencias": {
+      "total_janela": 8000,
+      "horas": 4,
+      "hora_inicio": 8,
+      "distribuicao": [
+        0.2,
+        0.3,
+        0.3,
+        0.2
+      ],
+      "por_hora_rpm": [
+        26.666666666666668,
+        40,
+        40,
+        26.666666666666668
+      ],
+      "media_rpm": 33.333333333333336,
+      "pico_hora_rpm": 40,
+      "rajada_rpm": 80,
+      "fator_rajada": 2
+    }
+  },
+  "resultado": {
+    "tentativas": 13,
+    "sucessos": 13,
+    "falhas": 0,
+    "taxa_sucesso": 1,
+    "vazao_ok_rpm": 17.6501075801211,
+    "planejado": 13,
+    "iteracoes_descartadas": 0,
+    "atingimento": 1,
+    "tempo": {
+      "count": 13,
+      "min": 1001,
+      "med": 4006,
+      "avg": 3394.6923076923076,
+      "p90": 5810.800000000001,
+      "p95": 6012.4,
+      "p99": 6015.28,
+      "max": 6016
+    },
+    "tempo_com_texto": {
+      "count": 13,
+      "min": 1001,
+      "med": 4006,
+      "avg": 3394.6923076923076,
+      "p90": 5810.800000000001,
+      "p95": 6012.4,
+      "p99": 6015.28,
+      "max": 6016
+    },
+    "tempo_sem_texto": {
+      "count": 0,
+      "min": 0,
+      "med": 0,
+      "avg": 0,
+      "p90": 0,
+      "p95": 0,
+      "p99": 0,
+      "max": 0
+    },
+    "sem_texto": {
+      "taxa": 0,
+      "qtd": 0,
+      "base": 13
+    },
+    "nao_aprovado": {
+      "taxa": 0,
+      "qtd": 0,
+      "base": 13
+    },
+    "sem_campos": {
+      "taxa": 1,
+      "qtd": 13,
+      "base": 13
+    },
+    "campos_medio": 0,
+    "tamanho_texto_medio": 1300,
+    "status": {
+      "200": 13
+    },
+    "status_5xx": 0,
+    "status_4xx": 0,
+    "erros_conexao": 0,
+    "respostas_html": 0,
+    "auth_falhas": 0,
+    "retry_401": 0,
+    "ia_timeout_polling": 0,
+    "ia_job_falhou": 0,
+    "dados_enviados_mb": 2.2181262969970703,
+    "vus_max": 1,
+    "checks": {
+      "taxa": 1,
+      "passes": 39,
+      "fails": 0
+    },
+    "por_fase": [
+      {
+        "nome": "smoke",
+        "inicio_s": 0,
+        "fim_s": 0,
+        "duracao_s": 44.1923652,
+        "alvo_rpm": null,
+        "planejado": 13,
+        "media_planejada_rpm": 17.6501075801211,
+        "tentativas": 13,
+        "sucessos": 13,
+        "vazao_ok_rpm": 17.6501075801211,
+        "atingimento": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "p95_ms": 6012.4,
+        "erros_conexao": 0
+      }
+    ],
+    "por_categoria": [
+      {
+        "categoria": "foto_boa",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 4006,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "dobras",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 4010,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "digitalizado_medio",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 4010,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "rotacionado",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 3019,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "digitalizado_ruim",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 5014,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "pdf_nativo",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 1004,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "multidocumento_nativo",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 1011,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "multidocumento_digitalizado",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 6016,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "carimbo_marca_dagua",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 4021,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "digitalizado_bom",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 3005,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "fax",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 1001,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "foto_pessima",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 2004,
+        "p95_sem_texto_ms": null
+      },
+      {
+        "categoria": "foto_ruim",
+        "tentativas": 1,
+        "sucessos": 1,
+        "taxa_falha": 0,
+        "sem_texto": 0,
+        "nao_aprovado": 0,
+        "sem_campos": 1,
+        "p95_ms": 6010,
+        "p95_sem_texto_ms": null
+      }
+    ],
+    "por_origem": [
+      {
+        "origem": "sintetica",
+        "tentativas": 13,
+        "sucessos": 13,
+        "sem_texto": 0,
+        "p95_ms": 6012.4
+      }
+    ]
+  },
+  "capacidade": null,
+  "thresholds": [
+    {
+      "metrica": "ocr_tempo_total",
+      "expressao": "p(95)<=6000",
+      "ok": false
+    },
+    {
+      "metrica": "ocr_tempo_total",
+      "expressao": "p(99)<=12000",
+      "ok": true
+    },
+    {
+      "metrica": "ocr_upload_ok",
+      "expressao": "rate>=0.99",
+      "ok": true
+    },
+    {
+      "metrica": "ocr_sem_texto",
+      "expressao": "rate<=0.05",
+      "ok": true
+    },
+    {
+      "metrica": "checks",
+      "expressao": "rate>=0.95",
+      "ok": true
+    }
+  ],
+  "achados": [
+    {
+      "chave": "LATENCIA",
+      "gravidade": "Média",
+      "titulo": "Tempo de resposta do upload acima do critério",
+      "descricao": "p95 de 6,0 s (mediana 4,0 s, p99 6,0 s, máximo 6,0 s); critério: p95 até 6,0 s. Categorias acima do critério: multidocumento_digitalizado (6,0 s), foto_ruim (6,0 s).",
+      "recomendacao": "Avaliar fila e paralelismo da extração; o front-end corta o envio em 25 s (relatório anterior), então respostas acima disso não chegam ao cidadão.",
+      "relacionados": [],
+      "cenario": "smoke"
+    }
+  ],
+  "positivos": [
+    "Leitura com texto em 100,0% dos 13 envios com resposta 2xx (critério: até 5% sem texto).",
+    "Nenhuma resposta 5xx em 13 envios.",
+    "Nenhum envio terminou sem resposta (sem timeout nem conexão encerrada).",
+    "Nenhuma resposta em HTML do WAF/proxy durante a carga."
+  ]
+}

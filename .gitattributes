@@ -1,0 +1,11 @@
+# Textos: normaliza no repositório (regra geral primeiro; as de baixo têm precedência)
+* text=auto
+
+# Binários: nunca converter fim de linha (os PDFs nativos da massa parecem texto e seriam corrompidos)
+*.pdf binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+
+# Windows: .bat precisa de CRLF
+*.bat text eol=crlf

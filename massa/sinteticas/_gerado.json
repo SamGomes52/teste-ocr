@@ -1,0 +1,21 @@
+{
+  "gerado_em": "2026-12-09T14:23:50.147673",
+  "quantidade": 104,
+  "semente": 20261209,
+  "marcacao": "discreta",
+  "por_condicao": {
+    "pdf_nativo": 8,
+    "digitalizado_bom": 8,
+    "digitalizado_medio": 8,
+    "digitalizado_ruim": 8,
+    "foto_boa": 8,
+    "foto_ruim": 8,
+    "foto_pessima": 8,
+    "carimbo_marca_dagua": 8,
+    "rotacionado": 8,
+    "dobras": 8,
+    "fax": 8,
+    "multidocumento_nativo": 8,
+    "multidocumento_digitalizado": 8
+  }
+}

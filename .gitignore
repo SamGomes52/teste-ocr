@@ -1,0 +1,31 @@
+# Credenciais e estado de tokens (o token do SSO carrega CPF)
+config/ambiente.env
+config/usuarios.json
+config/relatorio.json
+config/.broker-estado*.json
+
+# Cookies de sessão do gov.br (teste pelo navegador): equivalem a uma senha
+config/cookies/
+cookies/
+*.har
+
+# Certidões reais: SIGILO, nunca versionar
+massa/reais/*
+!massa/reais/LEIA-ME.md
+massa/classificacao.csv
+# o manifesto lista os nomes dos arquivos reais (podem ter nomes de pessoas); é gerado por "node executar.mjs manifest"
+massa/manifest.json
+
+# Resultados das execuções (capturas de tela do navegador podem mostrar nome e CPF)
+relatorios/*
+!relatorios/_exemplo-simulado/
+debug_erro.png
+erro_navegador_*.png
+
+# Diversos
+node_modules/
+__pycache__/
+*.pyc
+*.tmp.mjs
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+{
+  "_instrucoes": [
+    "Um item por usuário de teste (login gov.br). Copie para config/usuarios.json (fora de qualquer repositório).",
+    "alias: apelido livre, sem dados pessoais (aparece nos logs).",
+    "solicitacao_id: número de uma solicitação EM PREENCHIMENTO que pertence a esse usuário (cada upload vira um documento nela).",
+    "refresh_token: copiado do DevTools logo após o login gov.br (README, seção 'Login gov.br'). Quando a sessão expirar, cole um novo: o broker recarrega sozinho.",
+    "Use de 5 a 10 usuários para espalhar os ~8.000 documentos da janela entre várias solicitações (o GET /documentos não tem paginação: QA1-01).",
+    "ativo: false desliga um usuário sem apagá-lo."
+  ],
+  "usuarios": [
+    { "alias": "usuario01", "solicitacao_id": 0, "refresh_token": "COLE_AQUI_O_REFRESH_TOKEN" },
+    { "alias": "usuario02", "solicitacao_id": 0, "refresh_token": "COLE_AQUI_O_REFRESH_TOKEN", "ativo": false }
+  ]
+}

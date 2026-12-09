@@ -1,0 +1,7 @@
+{
+  "comando": "smoke --alvo ia",
+  "cenario": "smoke",
+  "alvo": "ia",
+  "inicio": "2026-12-09T16:47:06.466Z",
+  "sobrescritas": []
+}
